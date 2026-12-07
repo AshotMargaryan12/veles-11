@@ -208,18 +208,12 @@ button{font:inherit;color:inherit}
 .wheel__res b{display:block;font:700 54px/1 var(--font-hand);color:var(--accent)}
 .wheel__res p{margin:0 0 12px}
 
-/* Письмо */
-.letter{max-width:560px;margin:0 auto}
-.letter__paper{position:relative;padding:28px 22px 30px;border-radius:6px;background:var(--paper) var(--paper-grain);box-shadow:0 2px 0 rgba(0,0,0,.06),0 24px 40px -26px rgba(40,25,10,.7);font:500 25px/1.3 var(--font-hand);transform:rotate(-.5deg)}
-.letter__paper p{margin:0 0 12px}
-.letter__greeting{font-weight:700}
-.letter__sign{margin:30px 0 0!important;font-weight:700;font-size:34px;text-align:right}
-.egg{display:flex;flex-direction:column;align-items:center;margin-top:36px;text-align:center}
-.egg__heart{appearance:none;width:88px;height:88px;padding:10px;border:0;background:none;cursor:pointer;touch-action:manipulation;transform:scale(var(--grow,1));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+/* Сердечко */
+.egg{display:flex;flex-direction:column;align-items:center;text-align:center}
+.egg__heart{appearance:none;width:104px;height:104px;padding:10px;border:0;background:none;cursor:pointer;touch-action:manipulation;transform:scale(var(--grow,1));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .egg__heart svg{display:block;width:100%;height:100%;overflow:visible}
 .egg__heart.is-bump svg{animation:bump .4s ease-out}
 @keyframes bump{30%{transform:scale(1.18) rotate(-7deg)}65%{transform:scale(.94) rotate(3deg)}}
-.egg__hint{margin:4px 0 0;font:600 24px/1.2 var(--font-hand);color:var(--ink-soft)}
 .egg__secret{max-width:420px;margin-top:14px;padding:18px 20px;border-radius:16px;background:var(--coral);color:#fff}
 .egg__secret b{display:block;font:700 34px/1 var(--font-hand)}
 .egg__secret p{margin:6px 0 0}
@@ -345,28 +339,13 @@ button{font:inherit;color:inherit}
 
   <svg class="wave" style="background:var(--deep)" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--sand-2)" d="M0 26C160 52 400 4 620 30S980 50 1200 22V60H0Z"/></svg>
 
-  <!-- 6. Письмо и пасхалка -->
-  <section class="section section--paper" id="letter">
-    <header class="section__head">
-      <p class="kicker">напоследок</p>
-      <h2 class="section__title">Письмо</h2>
-    </header>
-    <div class="letter">
-      <div class="letter__paper">
-        <p class="letter__greeting">Даша,</p>
-        <p>я давно хочу увезти тебя туда, где море тёплое, как ванна, фрукты пахнут сильнее, чем у нас, а единственный план на день — успеть на закат.</p>
-        <p>Выбирать за тебя не буду. Этот отпуск твой, значит и решение твоё. Моя часть — билеты, чемоданы и чтобы ты ни о чём не думала.</p>
-        <p>Отвечай честно. Скажешь «Мальдивы», начну копить. Скажешь «хочу с тобой на диван», тоже пойму. Но лучше Мальдивы.</p>
-        <p>Куда бы мы ни полетели, место у окна твоё.</p>
-        <p class="letter__sign">Твой Ашот</p>
-      </div>
-      <div class="egg">
-        <button class="egg__heart" id="heart" type="button" aria-label="Сердечко">
-          <svg viewBox="0 0 64 60" aria-hidden="true"><path d="M32 56S4 39 4 19A14 14 0 0 1 32 12a14 14 0 0 1 28 7c0 20-28 37-28 37z" fill="#ff6b5f"/><path d="M32 56S4 39 4 19A14 14 0 0 1 32 12a14 14 0 0 1 28 7c0 20-28 37-28 37z" fill="none" stroke="#18262b" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 18c1-4 4-6 8-6" fill="none" stroke="#fdf8ef" stroke-width="2.5" stroke-linecap="round"/></svg>
-        </button>
-        <p class="egg__hint" id="eggHint" aria-live="polite">только не нажимай на сердечко</p>
-        <div class="egg__secret" id="secret" hidden><b>Ты нашла секрет</b><p>Если честно, мне всё равно, куда лететь. Мне важно, что с тобой. Но домик над водой я бы тоже не исключал.</p></div>
-      </div>
+  <!-- 6. Сердечко: мини-игра без подписи -->
+  <section class="section section--paper" id="heart-game">
+    <div class="egg">
+      <button class="egg__heart" id="heart" type="button" aria-label="Сердечко">
+        <svg viewBox="0 0 64 60" aria-hidden="true"><path d="M32 56S4 39 4 19A14 14 0 0 1 32 12a14 14 0 0 1 28 7c0 20-28 37-28 37z" fill="#ff6b5f"/><path d="M32 56S4 39 4 19A14 14 0 0 1 32 12a14 14 0 0 1 28 7c0 20-28 37-28 37z" fill="none" stroke="#18262b" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 18c1-4 4-6 8-6" fill="none" stroke="#fdf8ef" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="egg__secret" id="secret" hidden aria-live="polite"><b>Ты нашла секрет</b><p>Если честно, мне всё равно, куда лететь. Мне важно, что с тобой. Но домик над водой я бы тоже не исключал.</p></div>
     </div>
   </section>
 </main>
@@ -666,17 +645,16 @@ document.addEventListener('input',e=>{
  if(e.target.id==='note'){S.a.note=e.target.value;save();if(ready())renderSend()}
 });
 
-/* ─── Пасхалка ─── */
+/* ─── Сердечко: 5 нажатий открывают секрет ─── */
 {
- const heart=$('#heart'),hint=$('#eggHint'),secret=$('#secret');
- const msgs=['Ну я же просил…','Ещё чуть-чуть','Почти…','Последний!'];
+ const heart=$('#heart'),secret=$('#secret');
  let taps=0;
  heart.addEventListener('click',()=>{
   if(taps>=5)return;
   taps++;heart.style.setProperty('--grow',(1+taps*.08).toFixed(2));
   heart.classList.remove('is-bump');void heart.offsetWidth;heart.classList.add('is-bump');
-  if(taps<5){hint.textContent=msgs[taps-1];return}
-  hint.textContent='';secret.hidden=false;const r=heart.getBoundingClientRect();confetti(r.left+r.width/2,r.top);
+  if(taps<5)return;
+  secret.hidden=false;const r=heart.getBoundingClientRect();confetti(r.left+r.width/2,r.top);
  });
 }
 
